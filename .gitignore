@@ -1,0 +1,58 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Editor / IDE Configs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+.ua/
+
+# Local configuration & Secrets
+.env
+.env.*
+*.local
+
+# Logs and runtime artifacts
+*.log
+!alert_engine/sample_bgl.log
+!alert_engine/data/sample_bgl.log
+!alert_engine/data/BGL_2k.log
+db_error_screenshot.png
+
+# OS metadata
+.DS_Store
+Thumbs.db

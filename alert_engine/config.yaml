@@ -1,0 +1,18 @@
+gemini_api_key: ""
+groq_api_key: ""
+embedding_model: "all-MiniLM-L6-v2"
+fusion_weights:
+  temporal: 0.3
+  semantic: 0.5
+  topological: 0.2
+hdbscan:
+  min_cluster_size: 3
+  min_samples: 2
+temporal_sigma: 300
+root_cause_weights:
+  time: 0.5
+  severity: 0.3
+  centrality: 0.2
+avg_triage_minutes_per_alert: 2
+host: "0.0.0.0"
+port: 8000
