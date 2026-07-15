@@ -4,7 +4,7 @@ import numpy as np
 
 try:
     from sentence_transformers import SentenceTransformer
-except ImportError:  # pragma: no cover - exercised in lightweight environments
+except Exception:  # pragma: no cover - fallback path for restricted DLL sandbox environments
     SentenceTransformer = None
 
 

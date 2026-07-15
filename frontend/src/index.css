@@ -1,0 +1,365 @@
+/* =============================================================================
+   LUMORA Design System — Tailwind CSS v4
+   Enterprise observability platform theme
+   Inspired by: Datadog, Grafana, Linear, Vercel
+   ============================================================================= */
+
+@import "tailwindcss";
+
+/* =============================================================================
+   Google Fonts — Inter (professional, neutral, excellent readability)
+   ============================================================================= */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+}
+
+/* =============================================================================
+   Tailwind v4 Theme Configuration (CSS-first)
+   ============================================================================= */
+
+@theme {
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Custom Colors — Enterprise Dark Theme */
+  --color-bg-primary: hsl(222, 47%, 6%);
+  --color-bg-secondary: hsl(220, 30%, 9%);
+  --color-bg-elevated: hsl(220, 25%, 12%);
+  --color-bg-surface: hsl(220, 20%, 15%);
+  --color-bg-hover: hsl(220, 18%, 18%);
+
+  --color-border-primary: hsl(220, 15%, 18%);
+  --color-border-hover: hsl(220, 15%, 25%);
+  --color-border-focus: hsl(217, 91%, 60%);
+
+  --color-text-primary: hsl(210, 40%, 96%);
+  --color-text-secondary: hsl(215, 20%, 65%);
+  --color-text-tertiary: hsl(215, 15%, 45%);
+  --color-text-inverted: hsl(222, 47%, 6%);
+
+  --color-accent-blue: hsl(217, 91%, 60%);
+  --color-accent-purple: hsl(263, 70%, 60%);
+  --color-accent-cyan: hsl(192, 91%, 56%);
+
+  --color-severity-critical: hsl(0, 84%, 60%);
+  --color-severity-warning: hsl(38, 92%, 50%);
+  --color-severity-info: hsl(142, 71%, 45%);
+
+  --color-success: hsl(142, 76%, 36%);
+  --color-error: hsl(0, 84%, 60%);
+
+  /* Spacing System — 8px grid */
+  --spacing-px: 1px;
+  --spacing-0: 0px;
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-1-5: 6px;
+  --spacing-2: 8px;
+  --spacing-2-5: 10px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows — Subtle, dark-theme appropriate */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  --shadow-glow-blue: 0 0 20px rgba(59, 130, 246, 0.15);
+  --shadow-glow-purple: 0 0 20px rgba(139, 92, 246, 0.15);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 64px;
+  --topbar-height: 56px;
+}
+
+/* =============================================================================
+   Base Styles
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  border-color: var(--color-border-primary);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+}
+
+/* =============================================================================
+   Scrollbar — Minimal, non-intrusive
+   ============================================================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(220, 15%, 25%);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(220, 15%, 35%);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(220, 15%, 25%) transparent;
+}
+
+/* =============================================================================
+   Focus Styles — Accessible, consistent
+   ============================================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+/* =============================================================================
+   Selection
+   ============================================================================= */
+
+::selection {
+  background-color: hsl(217, 91%, 60%, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* =============================================================================
+   Utility Classes — Design system components
+   ============================================================================= */
+
+/* Card surface */
+.surface {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+}
+
+.surface-hover {
+  transition: all var(--transition-base);
+}
+
+.surface-hover:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* Glass effect (subtle) */
+.glass {
+  background: linear-gradient(
+    135deg,
+    hsla(220, 25%, 12%, 0.8),
+    hsla(220, 25%, 12%, 0.6)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsla(220, 15%, 25%, 0.5);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.glow-purple {
+  box-shadow: var(--shadow-glow-purple);
+}
+
+/* Dot indicator */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot-healthy {
+  background-color: var(--color-success);
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.4);
+}
+
+.status-dot-degraded {
+  background-color: var(--color-severity-warning);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.4);
+}
+
+.status-dot-error {
+  background-color: var(--color-error);
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.4);
+}
+
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-elevated) 25%,
+    var(--color-bg-surface) 50%,
+    var(--color-bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: var(--radius-md);
+}
+
+/* Pulse animation for live indicators */
+@keyframes pulse-live {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse-live {
+  animation: pulse-live 2s ease-in-out infinite;
+}
+
+/* Number counter animation helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =============================================================================
+   Redesign & Dynamic Animations Additions
+   ============================================================================= */
+
+/* Floating Orbs & Background Drifting */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(-40px, 40px) scale(0.95);
+  }
+  66% {
+    transform: translate(20px, -30px) scale(1.08);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 20s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 25s ease-in-out infinite;
+}
+
+/* Shimmer Border */
+.animated-border {
+  position: relative;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-xl);
+  z-index: 1;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-purple), var(--color-accent-cyan), var(--color-accent-blue));
+  background-size: 400% 100%;
+  border-radius: inherit;
+  z-index: -1;
+  animation: border-flow-animation 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes border-flow-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 400% 50%;
+  }
+}
+
+/* Premium Card hover glow styling */
+.premium-card-hover {
+  transition: all var(--transition-spring);
+}
+
+.premium-card-hover:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: hsla(217, 91%, 60%, 0.4);
+  box-shadow: var(--shadow-xl), 0 0 20px hsla(217, 91%, 60%, 0.1);
+}
+
