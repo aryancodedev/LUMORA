@@ -41,18 +41,44 @@ env/
 *.swp
 .ua/
 
+# Node.js
+node_modules/
+
 # Local configuration & Secrets
 .env
 .env.*
+!.env.example
 *.local
 
 # Logs and runtime artifacts
 *.log
+*.err
 !alert_engine/sample_bgl.log
 !alert_engine/data/sample_bgl.log
 !alert_engine/data/BGL_2k.log
-db_error_screenshot.png
+
+# Database files
+*.db
+
+# Binary / generated files
+*.pptx
+~$*
+
+# Debug artifacts
+alert_engine/db_error_screenshot.png
+alert_engine/debug_check.py
+alert_engine/01.md
 
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# pytest
+.pytest_cache/
+
+# Original report files (moved to docs/)
+Audit_report_by_opus
+ENGINEERING_PHASE_REPORT.md
+
+# Implementation plan (not part of published repo)
+implementation_plan.md
