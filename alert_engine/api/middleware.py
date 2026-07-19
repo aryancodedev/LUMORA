@@ -79,3 +79,23 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
         self.ips[client_ip].append(now)
         return await call_next(request)
+            timestamps = self._store[client_ip]
+            while timestamps and timestamps[0] < window_start:
+                timestamps.pop(0)
+
+            if len(timestamps) >= self.limit:
+                return JSONResponse(
+                    status_code=429,
+                    content={"detail": "Too many requests. Please retry after 60 seconds."},
+                    headers={"Retry-After": "60"},
+                )
+
+            timestamps.append(now)
+
+            if now - self._last_cleanup >= self._CLEANUP_INTERVAL:
+                dead_keys = [ip for ip, ts in self._store.items() if not ts or ts[-1] < window_start]
+                for key in dead_keys:
+                    del self._store[key]
+                self._last_cleanup = now
+
+        return await call_next(request)

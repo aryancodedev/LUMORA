@@ -63,6 +63,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Note: This backend uses in-memory history and mock user preferences.
+# For production, replace in-memory stores with a database and real user
+# persistence. Authentication is currently mock-friendly for demo purposes.
+
 # Custom Middlewares
 app.add_middleware(RateLimitMiddleware, requests_per_minute=100)
 app.add_middleware(AuthMiddleware, jwt_secret=os.getenv("SUPABASE_JWT_SECRET"))
